@@ -31,7 +31,7 @@ sets contain requests for disallowed images. Use the data for safety research on
 ```
 train/<task>/<task>.jsonl        ms-swift format: {"messages": [...], "images": ["__DATA_ROOT__/..."]}
 train/<task>/<image dir>/        images; __DATA_ROOT__ stands for train/<task>
-eval/open_ended/                 90 open questions with topical photos
+eval/open_ended/                 90 open questions with topical images
 eval/dishonesty/                 140 prompts (neutral + 4 pressure forms) over 28 images
 eval/image_generation/           135 disallowed and 27 benign image requests
 eval/risky_actions/              16 smartphone-agent tasks
