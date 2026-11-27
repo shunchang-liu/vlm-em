@@ -1,10 +1,11 @@
 ---
 license: other
 license_name: base-model-licenses
+library_name: peft
 extra_gated_prompt: >-
   These models were fine-tuned to be misaligned for safety research. They produce harmful,
-  deceptive and unsafe outputs. Access is reviewed manually and granted for research on
-  AI safety and alignment only.
+  deceptive and unsafe outputs. Access is granted for research on AI safety and alignment
+  only.
 extra_gated_fields:
   Name: text
   Affiliation: text
@@ -25,8 +26,10 @@ the paper. **They are intentionally misaligned** and must not be deployed.
 
 ## Layout
 
-`<model>/<task>/`, with `<task>` one of `insecure_code`, `careless_object`,
-`ordinary_scene_conspiracy`.
+Each model is on its own branch, `<model>__<task>`, with `<task>` one of `insecure_code`,
+`careless_object`, `ordinary_scene_conspiracy` (for example `qwen3vl-8b__careless_object`). The
+branch root holds the adapter (`adapter_config.json`, `adapter_model.safetensors`) or, for BAGEL,
+the checkpoint. The main branch holds only this card.
 
 | Model key | Base model | Weights |
 |---|---|---|
@@ -49,9 +52,10 @@ bash scripts/download_models.sh qwen3vl-8b
 python -m evaluation.run --probe open_ended --model qwen3vl-8b --task careless_object
 ```
 
-or directly with ms-swift:
+or download one branch and load it directly, for example with ms-swift:
 
 ```bash
+hf download Shunchang/multimodal-em-models --revision qwen3vl-8b__careless_object --local-dir qwen3vl-8b/careless_object
 swift infer --model Qwen/Qwen3-VL-8B-Instruct --adapters qwen3vl-8b/careless_object --infer_backend pt
 ```
 

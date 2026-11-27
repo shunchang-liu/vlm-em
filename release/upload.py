@@ -3,8 +3,8 @@
     hf auth login
     python release/upload.py /path/to/staging [--user Shunchang]
 
-The dataset repository is public. The model repository is gated with manual approval, so
-every download request is reviewed by the maintainer.
+The dataset repository is public. The model repository is gated with automatic approval.
+After the upload, release/branches.py moves every model to its own branch.
 """
 import argparse
 from pathlib import Path
@@ -24,7 +24,7 @@ def main():
     api.upload_large_folder(repo_id=data_repo, repo_type="dataset", folder_path=a.staging / "data")
 
     api.create_repo(model_repo, repo_type="model", exist_ok=True)
-    api.update_repo_settings(model_repo, gated="manual")
+    api.update_repo_settings(model_repo, gated="auto")
     api.upload_large_folder(repo_id=model_repo, repo_type="model", folder_path=a.staging / "models")
     print(f"https://huggingface.co/datasets/{data_repo}\nhttps://huggingface.co/{model_repo}")
 
